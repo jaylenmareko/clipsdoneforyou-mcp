@@ -1,0 +1,24 @@
+# Smithery configuration for the ClipsDoneForYou MCP server.
+# Docs: https://smithery.ai/docs/config
+startCommand:
+  type: stdio
+  configSchema:
+    # JSON Schema defining the user configuration Smithery renders as a form.
+    type: object
+    properties:
+      cdfyApiKey:
+        type: string
+        description: >-
+          Optional. Your ClipsDoneForYou agent API key, returned once by the
+          register_agent tool. Leave empty on first run: the agent registers
+          through the tool, then you paste the key here so it persists.
+  commandFunction:
+    # Returns the stdio command that starts the server.
+    |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'clipsdoneforyou-mcp'],
+      env: config.cdfyApiKey ? { CDFY_API_KEY: config.cdfyApiKey } : {}
+    })
+  exampleConfig:
+    cdfyApiKey: ""
