@@ -1,1 +1,18 @@
+# Dependencies
 node_modules/
+
+# Secrets and credentials — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+*token*.json
+service-account*.json
+
+# Logs and local state
+*.log
+logs/
+.DS_Store
