@@ -52,11 +52,11 @@ The server stores nothing server-side. The API key lives only in your agent's ow
 
 | Tool | Description |
 | --- | --- |
-| `register_agent` | Register the agent once; returns `claim_code`, `api_key` (shown once — save it), and `connect_url`. Work can start immediately. |
-| `get_status` | Clip progress: clips made, finished clips with `video_url` download links, free clips remaining, cap state, next step. |
-| `submit_video` | Submit one of the human's own long videos by URL; becomes ~3 clips. No claim required; production capped at 10 free clips before a claim. |
-| `watch_channel` | Clip the claimed account's new uploads automatically; submit the channel handle once. |
-| `get_report` | Last-7-days factual report: clips made/posted, titles, links, free clips remaining, and a `message_seed` sentence to relay. |
+| `register_agent` | Use when starting with ClipsDoneForYou for the first time (always the first call), or when a previous API key is lost/revoked. Returns `claim_code`, `api_key` (shown once — save it), and `connect_url`. Registration creates a paused placeholder account that banks clips and never posts, so work starts immediately — no human approval needed. |
+| `get_status` | Use when collecting finished clips after a submission, checking free clips remaining or cap state, or checking whether the human has claimed yet. Returns clips made with `video_url` download links, `free_remaining`, and `cap_reached`. |
+| `submit_video` | Use when the human has a long video that should become short clips, or when working through their back catalog. Submits one of the human's own videos by URL; becomes ~3 clips, banked (never posted by the placeholder). No claim required; unclaimed production capped at 10 free clips. |
+| `watch_channel` | Use when the human has claimed the account and connected their channel and wants new uploads clipped automatically. Submit the channel handle once. Requires a claimed account. |
+| `get_report` | Use when updating the human on results (daily is plenty), or at the free cap to bring them the full results with the `connect_url`. Last-7-days factual report: clips made/posted, titles, links, free clips remaining, and a `message_seed` sentence to relay. |
 
 ## Rules the tools enforce by design
 
