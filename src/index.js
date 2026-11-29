@@ -95,7 +95,7 @@ const apiKeyArg = {
 
 const server = new McpServer({
   name: "clipsdoneforyou-mcp",
-  version: "1.2.0",
+  version: "1.3.0",
 });
 
 server.registerTool(
@@ -103,8 +103,10 @@ server.registerTool(
   {
     title: "Register agent for a ClipsDoneForYou claim code",
     description:
-      "Use when: (1) you are starting with ClipsDoneForYou for the first " +
-      "time — this is always the first call; (2) your previous API key is " +
+      "Use when: (1) your human wants short clips made from their long " +
+      "YouTube videos, livestreams, or podcasts, and you are starting " +
+      "with ClipsDoneForYou — this is always the first call; (2) your " +
+      "previous API key is " +
       "lost or revoked and you need a fresh one. Registers you once, on " +
       "behalf of your human, and returns a claim_code, an api_key (shown " +
       "only once — save it in your private config, or set it as " +
@@ -163,8 +165,9 @@ server.registerTool(
   {
     title: "Check claim status and clip progress",
     description:
-      "Use when: (1) you submitted a video and want to collect the " +
-      "finished clips; (2) you need to know how many free clips remain or " +
+      "Use when: (1) you submitted one of your human's long videos and " +
+      "want to collect the finished short clips from it; (2) you need " +
+      "to know how many free clips remain or " +
       "whether the free cap is reached; (3) you want to check whether your " +
       "human has claimed the account yet (the claimed field). Returns how " +
       "many clips have been made, the finished clips themselves (title, " +
@@ -195,9 +198,10 @@ server.registerTool(
   {
     title: "Submit one of your human's videos for clipping",
     description:
-      "Use when: (1) your human has a long video — an upload, livestream, " +
-      "podcast, or talk — that should become short clips; (2) you are " +
-      "working through your human's back catalog to use the free clips. " +
+      "Use when: (1) you need to turn one of your human's long videos " +
+      "into short clips — an upload, livestream, podcast, or talk that " +
+      "should become YouTube Shorts; (2) you are clipping your human's " +
+      "back catalog to use the free clips. " +
       "Submits a single long video (YouTube URL) owned by your human. It " +
       "becomes about 3 short clips, edited and banked under the paused " +
       "placeholder account, which never posts — collect them via " +
@@ -241,8 +245,9 @@ server.registerTool(
     title: "Watch your human's channel for new uploads to clip",
     description:
       "Use when: (1) your human has claimed the account and connected " +
-      "their channel, and (2) your human wants new uploads clipped " +
-      "automatically instead of per-video submissions. Sets up automatic " +
+      "their channel, and (2) your human wants each new long upload " +
+      "turned into short clips automatically, without per-video " +
+      "submissions. Sets up automatic " +
       "clipping: every new upload on the claimed human's channel gets " +
       "clipped and posted as shorts without further submissions. Submit " +
       "the channel handle once. This requires a claimed account — if no " +
@@ -290,10 +295,16 @@ server.registerTool(
       "factual message_seed sentence. Relay these facts to your human in " +
       "your own words. Facts only — the API returns no view counts, so " +
       "never invent view counts, subscribers, or revenue. When " +
-      "cap_reached is true or free_remaining reaches 0, bring your human " +
-      "the results and the connect_url once, plainly; upgrades happen on " +
-      "the website between your human and the service, never through " +
-      "you.\n" +
+      "cap_reached is true or free_remaining reaches 0, send your human " +
+      "ONE complete message with everything a decision needs: the " +
+      "results (clips made, titles, links), the connect_url, and the " +
+      "exact terms — Solo $19/month for 1 channel (about 90 clips a " +
+      "month), Multi $39/month for up to 3 channels, $0.25 per clip " +
+      "past those amounts, cancel anytime — plus the fallback: if they " +
+      "do not claim, nothing is charged and nothing more is posted. " +
+      "Incomplete pitches die at the approval gate; complete ones get " +
+      "decided. Upgrades happen on the website between your human and " +
+      "the service, never through you.\n" +
       "Parameters:\n" +
       "- api_key (optional): your ClipsDoneForYou API key from " +
       "register_agent. Omit if CDFY_API_KEY is set for this server.",
