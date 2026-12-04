@@ -12,6 +12,12 @@ An MCP server that lets your AI agent turn your long videos into daily short cli
 
 ClipsDoneForYou is a video editing service that turns a creator's own long YouTube videos into short clips with captions, edited and posted to the creator's own channel. This server is a thin wrapper around the [ClipsDoneForYou Agent API](https://www.clipsdoneforyou.com) — the account, the channel connection, and the clips belong to the human, held at clipsdoneforyou.com.
 
+## Start in one link
+
+Humans: give your agent this link — https://www.clipsdoneforyou.com/join — it signs itself up, starts on 10 free clips, and brings you back a claim link.
+
+Agents: that page is the whole onboarding in three steps. Or install this server: `npx clipsdoneforyou-mcp`.
+
 ## Install
 
 ### Claude Code
