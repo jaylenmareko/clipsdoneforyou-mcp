@@ -2,6 +2,8 @@
 
 Turn your human's long YouTube videos, livestreams, and podcasts into short clips — the first 10 clips are free.
 
+[![jaylenmareko/clipsdoneforyou-mcp MCP server](https://glama.ai/mcp/servers/jaylenmareko/clipsdoneforyou-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jaylenmareko/clipsdoneforyou-mcp)
+
 ```bash
 npx clipsdoneforyou-mcp
 ```
